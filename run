@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/data/data/com.termux/files/usr/bin/bash
 
 FILE="$1"
 DIR="$(dirname "$FILE")"
@@ -26,7 +26,6 @@ elif [ "$EXT" = "kt" ]; then
   }
   rm -f compile.err
 
-  # Run program
   java -jar "$NAME.jar"
 
 else
