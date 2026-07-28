@@ -1,0 +1,34 @@
+#!/bin/bash
+
+FILE="$1"
+DIR="$(dirname "$FILE")"
+BASE="$(basename "$FILE")"
+NAME="${BASE%.*}"
+EXT="${BASE##*.}"
+
+cd "$DIR" || exit 1
+
+if [ "$EXT" = "java" ]; then
+  javac "$BASE" >/dev/null 2>compile.err || {
+    cat compile.err
+    rm -f compile.err
+    exit 1
+  }
+  rm -f compile.err
+
+  java "$NAME"
+
+elif [ "$EXT" = "kt" ]; then
+  kotlinc "$BASE" -include-runtime -d "$NAME.jar" >/dev/null 2>compile.err || {
+    cat compile.err
+    rm -f compile.err
+    exit 1
+  }
+  rm -f compile.err
+
+  # Run program
+  java -jar "$NAME.jar"
+
+else
+  echo "Unsupported file: $FILE"
+fi
